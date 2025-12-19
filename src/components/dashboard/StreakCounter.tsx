@@ -4,6 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Flame, Calendar, Trophy, Zap } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { InfoCard } from './InfoCard';
 
 interface StreakCounterProps {
   currentStreak: number;
@@ -85,7 +86,7 @@ export function StreakCounter({
       
       <CardContent className="space-y-4">
         {/* Current Streak Display */}
-        <div className={cn("rounded-lg p-4 text-center", streakInfo.bg)}>
+        <InfoCard bg={streakInfo.bg}>
           <div className={cn("text-4xl font-bold mb-1", streakInfo.color)}>
             {currentStreak}
           </div>
@@ -95,7 +96,7 @@ export function StreakCounter({
           <div className={cn("text-sm font-medium mt-2", streakInfo.color)}>
             {getStreakMessage(currentStreak)}
           </div>
-        </div>
+        </InfoCard>
 
         {/* Progress and Information */}
         <div className="space-y-3">
