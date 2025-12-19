@@ -4,6 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { TrendingUp, TrendingDown, Minus, Star, Target, BarChart3 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { InfoCard } from './InfoCard';
 
 interface ScoreCardProps {
   averageScore: number;
@@ -129,7 +130,7 @@ export function ScoreCard({
       
       <CardContent className="space-y-4">
         {/* Main Score Display */}
-        <div className={cn("rounded-lg p-4 text-center", scoreInfo.bg)}>
+        <InfoCard bg={scoreInfo.bg}>
           <div className="flex items-center justify-center gap-2 mb-2">
             <span className="text-2xl">{scoreInfo.emoji}</span>
             <div>
@@ -145,7 +146,7 @@ export function ScoreCard({
           <div className="text-xs text-muted-foreground mt-1">
             {getScoreMessage(averageScore)}
           </div>
-        </div>
+        </InfoCard>
 
         {totalSessions > 0 && (
           <div className="space-y-3">
